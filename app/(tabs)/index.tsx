@@ -1,98 +1,172 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { format, startOfDay } from 'date-fns';
+import { useRouter } from 'expo-router';
+import { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Screen } from '@/components/screen';
+import { SubstanceGrid } from '@/components/substance-grid';
+import { palette } from '@/constants/theme';
+import { useAppStore } from '@/store/useAppStore';
 
-export default function HomeScreen() {
+function streakBlurb(days: number, usedToday: boolean) {
+  if (usedToday) return 'Day 0. Classic.';
+  if (days === Infinity) return 'Pristine. Suspicious.';
+  if (days === 0) return 'A fresh start, sort of.';
+  if (days === 1) return 'One whole day. Hero.';
+  if (days < 7) return `${days} days. Not bad, you menace.`;
+  if (days < 30) return `${days} days. Genuinely impressive.`;
+  return `${days} days. Who even are you.`;
+}
+
+export default function TodayScreen() {
+  const router = useRouter();
+  const entries = useAppStore((s) => s.entries);
+
+  const { todayEntries, streakDays, usedToday } = useMemo(() => {
+    const startToday = startOfDay(new Date()).getTime();
+    const todays = entries.filter((e) => e.usedAt >= startToday);
+    const lastEntry = entries[0];
+    let days: number;
+    if (!lastEntry) {
+      days = Infinity;
+    } else {
+      const last = startOfDay(new Date(lastEntry.usedAt)).getTime();
+      const today = startOfDay(new Date()).getTime();
+      days = Math.max(0, Math.floor((today - last) / 86_400_000));
+    }
+    return {
+      todayEntries: todays,
+      streakDays: days,
+      usedToday: todays.length > 0,
+    };
+  }, [entries]);
+
+  const today = new Date();
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <Screen>
+      <View style={styles.header}>
+        <Text style={styles.eyebrow}>
+          {format(today, 'EEEE').toUpperCase()} · {format(today, 'MMM d')}
+        </Text>
+        <Text style={styles.streakNumber}>
+          {streakDays === Infinity ? '∞' : streakDays}
+        </Text>
+        <Text style={styles.streakLabel}>
+          {streakDays === Infinity ? 'days clean' : 'days since last'}
+        </Text>
+        <Text style={styles.streakBlurb}>{streakBlurb(streakDays, usedToday)}</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>What are we doing today</Text>
+      </View>
+
+      <SubstanceGrid
+        onPick={(s) =>
+          router.push({
+            pathname: '/modal',
+            params: { substanceId: String(s.id) },
+          })
+        }
+      />
+
+      {todayEntries.length > 0 ? (
+        <View style={styles.entriesSection}>
+          <Text style={styles.sectionTitle}>Today&apos;s receipts</Text>
+          {todayEntries.map((e) => (
+            <View key={e.id} style={styles.entryRow}>
+              <Text style={styles.entryEmoji}>{e.substance.emoji ?? '✨'}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.entryName}>
+                  {e.amount % 1 === 0 ? e.amount.toFixed(0) : e.amount.toFixed(1)}{' '}
+                  {e.substance.unit} · {e.substance.name}
+                </Text>
+                {e.note ? <Text style={styles.entryNote}>{e.note}</Text> : null}
+              </View>
+              <Text style={styles.entryTime}>
+                {format(new Date(e.usedAt), 'h:mm a')}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  header: {
+    marginBottom: 36,
+    marginTop: 4,
+  },
+  eyebrow: {
+    color: palette.pink,
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+    letterSpacing: 1.6,
+  },
+  streakNumber: {
+    color: palette.text,
+    fontFamily: 'SpaceGrotesk_700Bold',
+    fontSize: 120,
+    lineHeight: 120,
+    letterSpacing: -4,
+    marginTop: 8,
+  },
+  streakLabel: {
+    color: palette.textDim,
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 13,
+    letterSpacing: 1.6,
+    textTransform: 'uppercase',
+    marginTop: -4,
+  },
+  streakBlurb: {
+    color: palette.text,
+    fontFamily: 'Inter_500Medium',
+    fontSize: 16,
+    marginTop: 14,
+    opacity: 0.85,
+  },
+  sectionHeader: {
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    color: palette.text,
+    fontFamily: 'SpaceGrotesk_600SemiBold',
+    fontSize: 22,
+    letterSpacing: -0.4,
+  },
+  entriesSection: {
+    marginTop: 40,
+    gap: 12,
+  },
+  entryRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    backgroundColor: palette.bgElevated,
+    borderColor: palette.border,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 14,
+    gap: 12,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  entryEmoji: { fontSize: 28 },
+  entryName: {
+    color: palette.text,
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 15,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  entryNote: {
+    color: palette.textDim,
+    fontFamily: 'Inter_400Regular',
+    fontSize: 13,
+    marginTop: 2,
+  },
+  entryTime: {
+    color: palette.textDim,
+    fontFamily: 'Inter_500Medium',
+    fontSize: 12,
   },
 });

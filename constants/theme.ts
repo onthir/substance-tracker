@@ -1,53 +1,79 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export const palette = {
+  bg: '#0B0A12',
+  bgElevated: '#15131F',
+  surface: '#1E1A2C',
+  border: '#2A2440',
+  text: '#F5F0FF',
+  textDim: '#8A819C',
+  textFaint: '#5A5470',
+
+  pink: '#FF3D8A',
+  yellow: '#F9F871',
+  cyan: '#60E1FF',
+  lime: '#B6FF6C',
+  orange: '#FF8A4C',
+  purple: '#B36BFF',
+  red: '#FF4757',
+
+  heat0: '#1E1A2C',
+  heat1: '#3D2A4F',
+  heat2: '#6B3A7A',
+  heat3: '#B14CA8',
+  heat4: '#FF3D8A',
+};
+
+export const gradients: Array<{ a: string; b: string }> = [
+  { a: '#FF3D8A', b: '#FFC371' },
+  { a: '#A445B2', b: '#FA4299' },
+  { a: '#F37335', b: '#FDC830' },
+  { a: '#60E1FF', b: '#B36BFF' },
+  { a: '#B6FF6C', b: '#60E1FF' },
+  { a: '#F9F871', b: '#FF8A4C' },
+  { a: '#FF4757', b: '#B36BFF' },
+  { a: '#0EA5E9', b: '#22D3EE' },
+];
+
+const dark = {
+  text: palette.text,
+  background: palette.bg,
+  tint: palette.pink,
+  icon: palette.textDim,
+  tabIconDefault: palette.textFaint,
+  tabIconSelected: palette.pink,
+};
 
 export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
-  },
+  light: dark,
+  dark,
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    sans: 'Inter_400Regular',
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
+    rounded: 'SpaceGrotesk_700Bold',
     mono: 'ui-monospace',
   },
   default: {
-    sans: 'normal',
+    sans: 'Inter_400Regular',
     serif: 'serif',
-    rounded: 'normal',
+    rounded: 'SpaceGrotesk_700Bold',
     mono: 'monospace',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    sans: 'Inter, system-ui, sans-serif',
     serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    rounded: "'Space Grotesk', system-ui, sans-serif",
+    mono: "SFMono-Regular, Menlo, Consolas, monospace",
   },
 });
+
+export const typography = {
+  display: 'SpaceGrotesk_700Bold',
+  displayMed: 'SpaceGrotesk_600SemiBold',
+  body: 'Inter_400Regular',
+  bodyMed: 'Inter_500Medium',
+  bodyBold: 'Inter_600SemiBold',
+};

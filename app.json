@@ -1,21 +1,22 @@
 {
   "expo": {
-    "name": "_alcohol_scaffold",
-    "slug": "_alcohol_scaffold",
+    "name": "Alcohol",
+    "slug": "alcohol",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "alcoholscaffold",
-    "userInterfaceStyle": "automatic",
+    "scheme": "alcohol",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alcohol.app"
     },
     "android": {
+      "package": "com.alcohol.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FF3D8A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
@@ -31,18 +32,26 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#0B0A12",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#0B0A12"
           }
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b89f5894-5c31-491b-9571-0a72fb77d62c"
+      }
+    },
+    "owner": "onthir"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Write-Output \"=== node ===\"; \\(Get-Command node -ErrorAction SilentlyContinue\\) | Select-Object Source; node --version 2>$null; Write-Output \"=== npm ===\"; npm --version 2>$null; Write-Output \"=== git ===\"; git --version 2>$null; Write-Output \"=== winget ===\"; \\(Get-Command winget -ErrorAction SilentlyContinue\\) | Select-Object Source; Write-Output \"=== powershell version ===\"; $PSVersionTable.PSVersion.ToString\\(\\))",
+      "PowerShell(npx --yes create-expo-app@latest . --template default 2>&1)",
+      "PowerShell(npx --yes create-expo-app@latest \"x:/2026/Coding/_alcohol_scaffold\" --template default --no-install 2>&1)",
+      "PowerShell(Get-ChildItem -Force \"x:/2026/Coding/_alcohol_scaffold\" | ForEach-Object { Move-Item -Force -Path $_.FullName -Destination \"x:/2026/Coding/Alcohol/\" }; Remove-Item \"x:/2026/Coding/_alcohol_scaffold\" -Force; Remove-Item \"x:/2026/Coding/.claude_tmp_move\" -Force -Recurse -ErrorAction SilentlyContinue; Write-Output \"---contents of Alcohol/---\"; Get-ChildItem -Force \"x:/2026/Coding/Alcohol\" | Select-Object Name, Mode)",
+      "PowerShell(npm install --no-audit --no-fund --loglevel=error 2>&1)"
+    ],
+    "additionalDirectories": [
+      "x:\\2026\\Coding\\Alcohol\\.claude",
+      "x:\\2026\\Coding"
+    ]
+  }
+}

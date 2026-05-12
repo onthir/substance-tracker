@@ -18,6 +18,17 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'flame.fill': 'local-fire-department',
+  'calendar': 'calendar-month',
+  'square.grid.2x2.fill': 'grid-view',
+  'plus': 'add',
+  'plus.circle.fill': 'add-circle',
+  'xmark': 'close',
+  'xmark.circle.fill': 'cancel',
+  'trash.fill': 'delete',
+  'pencil': 'edit',
+  'checkmark': 'check',
+  'minus': 'remove',
 } as IconMapping;
 
 /**
