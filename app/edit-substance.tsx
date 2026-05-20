@@ -15,8 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { gradients, palette } from '@/constants/theme';
 import { useAppStore } from '@/store/useAppStore';
 
-const QUICK_EMOJI = ['🍺', '🍷', '🥃', '🍸', '🍾', '🌿', '🚬', '☕', '💊', '✨'];
-const QUICK_UNITS = ['drinks', 'glasses', 'shots', 'beers', 'puffs', 'g', 'mg', 'pills'];
+const QUICK_EMOJI = ['☕', '🍵', '🥤', '🍫', '🍩', '🍔', '🧋', '🍦', '✨', '⭐'];
+const QUICK_UNITS = ['cups', 'glasses', 'servings', 'pieces', 'mg', 'units'];
 
 export default function EditSubstanceScreen() {
   const router = useRouter();

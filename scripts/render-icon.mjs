@@ -7,12 +7,21 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '..', 'assets', 'images');
 mkdirSync(OUT, { recursive: true });
 
-// Bold "A" path — manually drawn with evenodd fill.
-// Outer outline traces the letter, inner triangle subtracts the upper hole.
-const A_PATH = `
-  M 100 880 L 462 144 L 562 144 L 924 880
-  L 760 880 L 670 680 L 354 680 L 264 880 Z
-  M 412 540 L 612 540 L 512 320 Z
+// Bold geometric "S" — single closed path tracing the letter perimeter.
+const LETTER_PATH = `
+  M 140 140
+  L 884 140
+  L 884 587
+  L 289 587
+  L 289 736
+  L 884 736
+  L 884 884
+  L 140 884
+  L 140 438
+  L 735 438
+  L 735 289
+  L 140 289
+  Z
 `;
 
 const SVG_FULL = `
@@ -30,7 +39,7 @@ const SVG_FULL = `
   </defs>
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <rect width="1024" height="1024" fill="url(#glow)"/>
-  <path d="${A_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
+  <path d="${LETTER_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
 </svg>
 `;
 
@@ -39,7 +48,7 @@ const SVG_FULL = `
 const ADAPTIVE_FG_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <g transform="translate(143, 143) scale(0.72)">
-    <path d="${A_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
+    <path d="${LETTER_PATH}" fill="#FFFFFF" fill-rule="evenodd"/>
   </g>
 </svg>
 `;
@@ -47,7 +56,7 @@ const ADAPTIVE_FG_SVG = `
 const MONOCHROME_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <g transform="translate(143, 143) scale(0.72)">
-    <path d="${A_PATH}" fill="#000000" fill-rule="evenodd"/>
+    <path d="${LETTER_PATH}" fill="#000000" fill-rule="evenodd"/>
   </g>
 </svg>
 `;

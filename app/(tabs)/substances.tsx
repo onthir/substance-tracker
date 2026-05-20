@@ -14,10 +14,10 @@ export default function SubstancesScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>YOUR ROSTER</Text>
+        <Text style={styles.eyebrow}>TRACKED</Text>
         <Text style={styles.title}>Substances</Text>
         <Text style={styles.sub}>
-          The cast of characters in your beautiful mess.
+          Anything you want to be aware of.
         </Text>
       </View>
 

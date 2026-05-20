@@ -104,7 +104,7 @@ export default function LogModal() {
       <TextInput
         value={note}
         onChangeText={setNote}
-        placeholder="Note (optional). Where, with whom, regrets…"
+        placeholder="Notes — context, mood, anything to remember…"
         placeholderTextColor={palette.textFaint}
         multiline
         style={styles.note}

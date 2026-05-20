@@ -89,7 +89,7 @@ export default function CalendarScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>THE TAPE</Text>
+        <Text style={styles.eyebrow}>OVERVIEW</Text>
         <Text style={styles.title}>Calendar</Text>
       </View>
 

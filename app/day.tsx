@@ -122,8 +122,8 @@ export default function DayScreen() {
           <View style={styles.emptyState}>
             <Text style={styles.emptyText}>
               {dateIsFuture
-                ? "The future hasn't happened yet."
-                : 'A clean day. Or you forgot to log.'}
+                ? "Nothing yet — this day hasn't happened."
+                : 'Nothing tracked for this day.'}
             </Text>
           </View>
         )}

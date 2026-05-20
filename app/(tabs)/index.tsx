@@ -1,7 +1,7 @@
 import { format, startOfDay } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { SubstanceGrid } from '@/components/substance-grid';
@@ -9,13 +9,13 @@ import { palette } from '@/constants/theme';
 import { useAppStore } from '@/store/useAppStore';
 
 function streakBlurb(days: number, usedToday: boolean) {
-  if (usedToday) return 'Day 0. Classic.';
-  if (days === Infinity) return 'Pristine. Suspicious.';
-  if (days === 0) return 'A fresh start, sort of.';
-  if (days === 1) return 'One whole day. Hero.';
-  if (days < 7) return `${days} days. Not bad, you menace.`;
-  if (days < 30) return `${days} days. Genuinely impressive.`;
-  return `${days} days. Who even are you.`;
+  if (usedToday) return 'Tracked today. Noticing matters.';
+  if (days === Infinity) return 'Nothing logged yet.';
+  if (days === 0) return 'Fresh start.';
+  if (days === 1) return 'One day in.';
+  if (days < 7) return `${days} days. Keep going.`;
+  if (days < 30) return `${days} days. Real change.`;
+  return `${days} days. Worth being proud of.`;
 }
 
 export default function TodayScreen() {
@@ -46,20 +46,28 @@ export default function TodayScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>
-          {format(today, 'EEEE').toUpperCase()} · {format(today, 'MMM d')}
-        </Text>
+        <View style={styles.topRow}>
+          <Text style={styles.eyebrow}>
+            {format(today, 'EEEE').toUpperCase()} · {format(today, 'MMM d')}
+          </Text>
+          <Pressable
+            onPress={() => router.push('/help')}
+            hitSlop={10}
+            style={styles.helpBtn}>
+            <Text style={styles.helpBtnText}>?</Text>
+          </Pressable>
+        </View>
         <Text style={styles.streakNumber}>
           {streakDays === Infinity ? '∞' : streakDays}
         </Text>
         <Text style={styles.streakLabel}>
-          {streakDays === Infinity ? 'days clean' : 'days since last'}
+          {streakDays === Infinity ? 'days tracked' : 'days since last'}
         </Text>
         <Text style={styles.streakBlurb}>{streakBlurb(streakDays, usedToday)}</Text>
       </View>
 
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>What are we doing today</Text>
+        <Text style={styles.sectionTitle}>Log something</Text>
       </View>
 
       <SubstanceGrid
@@ -73,7 +81,7 @@ export default function TodayScreen() {
 
       {todayEntries.length > 0 ? (
         <View style={styles.entriesSection}>
-          <Text style={styles.sectionTitle}>Today&apos;s receipts</Text>
+          <Text style={styles.sectionTitle}>Today&apos;s log</Text>
           {todayEntries.map((e) => (
             <View key={e.id} style={styles.entryRow}>
               <Text style={styles.entryEmoji}>{e.substance.emoji ?? '✨'}</Text>
@@ -100,11 +108,32 @@ const styles = StyleSheet.create({
     marginBottom: 36,
     marginTop: 4,
   },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   eyebrow: {
     color: palette.pink,
     fontFamily: 'Inter_600SemiBold',
     fontSize: 12,
     letterSpacing: 1.6,
+  },
+  helpBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: palette.bgElevated,
+    borderWidth: 1,
+    borderColor: palette.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  helpBtnText: {
+    color: palette.textDim,
+    fontFamily: 'SpaceGrotesk_700Bold',
+    fontSize: 16,
+    lineHeight: 18,
   },
   streakNumber: {
     color: palette.text,

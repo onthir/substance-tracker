@@ -64,10 +64,11 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="modal"
-          options={{ presentation: 'modal', title: 'Log a session' }}
+          options={{ presentation: 'modal', title: 'Log entry' }}
         />
         <Stack.Screen name="edit-substance" />
         <Stack.Screen name="day" />
+        <Stack.Screen name="help" />
       </Stack>
       <StatusBar style="light" />
     </ThemeProvider>

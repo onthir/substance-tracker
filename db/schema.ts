@@ -63,9 +63,7 @@ export function seedIfEmpty(db: SQLiteDatabase) {
 
   const now = Date.now();
   const samples: Array<[string, string, string, string, string]> = [
-    ['Beer', '#FF6B9D', '#FFC371', '🍺', 'drinks'],
-    ['Wine', '#A445B2', '#FA4299', '🍷', 'glasses'],
-    ['Whiskey', '#F37335', '#FDC830', '🥃', 'shots'],
+    ['Caffeine', '#F37335', '#FDC830', '☕', 'cups'],
   ];
   for (const [name, a, b, emoji, unit] of samples) {
     db.runSync(
